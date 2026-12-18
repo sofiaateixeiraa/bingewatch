@@ -4,7 +4,7 @@ import type { ShowCardProps } from "../types/props";
 // cores para quando a série não tem imagem
 const FALLBACK_TONES = ["#1B1F2E", "#2A1C24", "#1A2826", "#2B2219", "#22192C"];
 
-// card de uma série com cartaz, nome, ano, canal, géneros, rating e botão da wishlist
+// card de uma série com cartaz, nome, ano, canal, géneros, rating e botão da watchlist
 export default function ShowCard({ show, inList, onToggle }: ShowCardProps) {
   const year = show.premiered?.slice(0, 4);
   const rating = show.rating.average;
@@ -67,13 +67,13 @@ export default function ShowCard({ show, inList, onToggle }: ShowCardProps) {
       >
         {inList ? (
           <>
-            Na wishlist
+            Na watchlist
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
           </>
         ) : (
-          "Adicionar à wishlist"
+          "Adicionar à watchlist"
         )}
       </button>
     </article>
