@@ -7,7 +7,9 @@ import ShowGrid from "../components/ShowGrid";
 import type { WatchlistProps } from "../types/props";
 import type { Show } from "../types/show";
 
-const API_URL = "https://api.tvmaze.com/shows?page=0";
+const API_URL = "https://api.tvmaze.com/shows";
+const TVMAZE_BATCHES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+const SHOWS_PER_PAGE = 25;
 
 // página da listagem
 export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
@@ -22,6 +24,7 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
   // pesquisa e filtro: "" quer dizer sem pesquisa / todos os géneros
   const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     // permite cancelar o pedido se o componente sair do ecrã antes de terminar
@@ -29,14 +32,20 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
 
     async function loadShows() {
       try {
-        const response = await fetch(API_URL, { signal: controller.signal });
+        const batches = await Promise.all(
+          TVMAZE_BATCHES.map(async (page) => {
+            const response = await fetch(`${API_URL}?page=${page}`, {
+              signal: controller.signal,
+            });
 
-        if (!response.ok) {
-          throw new Error(`O servidor do TVMaze respondeu com o erro ${response.status}.`);
-        }
+            if (!response.ok) {
+              throw new Error(`O servidor do TVMaze respondeu com o erro ${response.status}.`);
+            }
 
-        const data: Show[] = await response.json();
-        setShows(data);
+            return (await response.json()) as Show[];
+          }),
+        );
+        setShows(batches.flat());
       } catch (err) {
         if (controller.signal.aborted) return;
 
@@ -67,6 +76,12 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
   function handleClearFilters() {
     setQuery("");
     setGenre("");
+    setCurrentPage(1);
+  }
+
+  function handlePageChange(page: number) {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // todos os géneros das séries, sem repetidos (Set) e por ordem alfabética
@@ -78,6 +93,29 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
     (show) =>
       show.name.toLowerCase().includes(search) && (genre === "" || show.genres.includes(genre)),
   );
+  const pageCount = Math.ceil(visibleShows.length / SHOWS_PER_PAGE);
+  const pageShows = visibleShows.slice(
+    (currentPage - 1) * SHOWS_PER_PAGE,
+    currentPage * SHOWS_PER_PAGE,
+  );
+  const paginationItems: (number | "ellipsis")[] =
+    pageCount <= 7
+      ? Array.from({ length: pageCount }, (_, index) => index + 1)
+      : currentPage <= 4
+        ? [1, 2, 3, 4, 5, "ellipsis", pageCount]
+        : currentPage >= pageCount - 3
+          ? [1, "ellipsis", ...Array.from({ length: 5 }, (_, index) => pageCount - 4 + index)]
+          : [
+              1,
+              "ellipsis",
+              currentPage - 2,
+              currentPage - 1,
+              currentPage,
+              currentPage + 1,
+              currentPage + 2,
+              "ellipsis",
+              pageCount,
+            ];
   const hasFilters = search !== "" || genre !== "";
 
   return (
@@ -99,8 +137,21 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
         {!loading && !error && (
           <>
             <div className="flex flex-col items-center gap-4">
-              <SearchBar value={query} onChange={setQuery} />
-              <GenreFilter genres={genres} selected={genre} onSelect={setGenre} />
+              <SearchBar
+                value={query}
+                onChange={(value) => {
+                  setQuery(value);
+                  setCurrentPage(1);
+                }}
+              />
+              <GenreFilter
+                genres={genres}
+                selected={genre}
+                onSelect={(value) => {
+                  setGenre(value);
+                  setCurrentPage(1);
+                }}
+              />
             </div>
 
             <div className="flex min-h-11 items-center justify-between gap-3 border-b border-[#1E1E21] pb-3.5">
@@ -127,7 +178,57 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
                 <p className="text-[28px] font-medium tracking-[-0.03em]">Nenhuma série corresponde à pesquisa.</p>
               </div>
             ) : (
-              <ShowGrid shows={visibleShows} watchlist={watchlist} onToggle={onToggle} />
+              <>
+                <ShowGrid shows={pageShows} watchlist={watchlist} onToggle={onToggle} />
+                {pageCount > 1 && (
+                  <nav
+                    aria-label="Paginação das séries"
+                    className="flex flex-wrap items-center justify-center gap-2"
+                  >
+                    {paginationItems.map((item, index) => {
+                      if (item === "ellipsis") {
+                        return (
+                          <span
+                            key={`ellipsis-${index}`}
+                            aria-hidden="true"
+                            className="px-1 text-[#9C988F]"
+                          >
+                            …
+                          </span>
+                        );
+                      }
+
+                      const page = item;
+                      const isCurrentPage = page === currentPage;
+
+                      return (
+                        <button
+                          key={page}
+                          type="button"
+                          aria-label={`Página ${page}`}
+                          aria-current={isCurrentPage ? "page" : undefined}
+                          onClick={() => handlePageChange(page)}
+                          className={`h-11 min-w-11 cursor-pointer rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7DFF] ${
+                            isCurrentPage
+                              ? "border-[#F4F1EA] bg-[#F4F1EA] text-[#070708]"
+                              : "border-[#2A2A2D] text-[#D6D2C9] hover:border-[#3A3A3E] hover:bg-[#141416]"
+                          }`}
+                        >
+                          {page}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === pageCount}
+                      className="h-11 cursor-pointer rounded-full border border-[#2A2A2D] px-4 text-sm font-semibold text-[#D6D2C9] hover:border-[#3A3A3E] hover:bg-[#141416] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7DFF] disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Próximo
+                    </button>
+                  </nav>
+                )}
+              </>
             )}
           </>
         )}
