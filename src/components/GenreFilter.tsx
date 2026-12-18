@@ -1,11 +1,11 @@
 interface GenreFilterProps {
   genres: string[];
-  selected: string; // "" quer dizer "Todos"
+  selected: string;
   onSelect: (genre: string) => void;
 }
 
-// botões de género; o ativo fica creme e tem aria-pressed="true"
-// no telemóvel ficam numa fila que se arrasta para o lado; a partir de sm partem em várias linhas
+// botões de género
+// no telemóvel ficam numa fila que se arrasta para o lado
 export default function GenreFilter({ genres, selected, onSelect }: GenreFilterProps) {
   // "Todos" é o valor "" e vem sempre em primeiro
   const options = [{ value: "", label: "Todos" }, ...genres.map((genre) => ({ value: genre, label: genre }))];
@@ -14,7 +14,7 @@ export default function GenreFilter({ genres, selected, onSelect }: GenreFilterP
     <div
       role="group"
       aria-label="Género"
-      className="-mx-4 flex gap-2 self-stretch overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+      className="-mx-4 flex gap-2 self-stretch overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
     >
       {options.map((option) => {
         const active = option.value === selected;

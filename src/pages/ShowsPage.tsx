@@ -21,7 +21,7 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
   // muda quando carrega em "Tentar novamente" e volta a correr o efeito
   const [reloadKey, setReloadKey] = useState(0);
 
-  // pesquisa e filtro: "" quer dizer sem pesquisa / todos os géneros
+  // pesquisa e filtro com "" iguala a todos os géneros
   const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -87,7 +87,7 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
   // todos os géneros das séries, sem repetidos (Set) e por ordem alfabética
   const genres = [...new Set(shows.flatMap((show) => show.genres))].sort();
 
-  // os dois filtros juntos: a série tem de ter o texto no nome E o género escolhido
+  // os dois filtros juntos, a série tem de ter o texto no nome E o género escolhido
   const search = query.trim().toLowerCase();
   const visibleShows = shows.filter(
     (show) =>
@@ -172,7 +172,7 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
 
             {visibleShows.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-18 text-center">
-                <span aria-hidden="true" className="text-[120px] leading-[0.8] font-thin font-stretch-[62%] text-[#4A4844]">
+                <span aria-hidden="true" className="text-[120px] leading-[0.8] font-thin font-stretch-62% text-[#4A4844]">
                   00
                 </span>
                 <p className="text-[28px] font-medium tracking-[-0.03em]">Nenhuma série corresponde à pesquisa.</p>
