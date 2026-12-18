@@ -4,7 +4,7 @@ import type { Show } from "./show";
 // função criada no app que adiciona a série à lista ou a remove
 export type ToggleShow = (show: Show) => void;
 
-// showcard usado na listagem e na lista "wishlist"
+// showcard usado na listagem e na lista "watchlist"
 export interface ShowCardProps {
   show: Show;
   inList: boolean;

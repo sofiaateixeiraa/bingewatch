@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import logo from "../assets/logo.png";
 
 interface NavBarProps {
   watchlistCount: number;
@@ -14,9 +15,9 @@ export default function NavBar({ watchlistCount }: NavBarProps) {
         <NavLink
           to="/"
           end
-          className="shrink-0 text-lg font-semibold tracking-[-0.03em] text-[#F4F1EA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4C7DFF]"
+          className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4C7DFF]"
         >
-          BingeWatch
+          <img src={logo} alt="BingeWatch" className="h-9 w-auto" />
         </NavLink>
 
         <div className="flex items-center gap-2">

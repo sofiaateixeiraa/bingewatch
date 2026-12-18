@@ -59,7 +59,7 @@ export default function WatchListItem({ show, onRemove }: WatchListItemProps) {
       <button
         type="button"
         onClick={() => onRemove(show)}
-        aria-label={`Remover ${show.name} da wishlist`}
+        aria-label={`Remover ${show.name} da watchlist`}
         className="shrink-0 cursor-pointer rounded-full px-3 py-2 text-sm text-[#FF7A6B] hover:bg-[#251514] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7DFF] sm:px-4"
       >
         <span className="hidden sm:inline">Remover</span>
