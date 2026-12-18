@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img src="src/assets/logo.png" alt="BingeWatch" width="300" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/assets/logo.png" />
+    <img src="src/assets/logo-light.png" alt="BingeWatch" width="300" />
+  </picture>
 </h1>
 
 <p align="center">
