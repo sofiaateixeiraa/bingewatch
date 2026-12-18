@@ -155,7 +155,7 @@ export default function DetailPage({ watchlist, onToggle }: WatchlistProps) {
                     : "text-[#F4F1EA] ring-1 ring-[#3A3A3E] ring-inset hover:bg-[#141416]"
                 }`}
               >
-                {inWatchlist ? "Na wishlist" : "Adicionar à wishlist"}
+                {inWatchlist ? "Na watchlist" : "Adicionar à watchlist"}
               </button>
 
               <section className="flex flex-col gap-3">
