@@ -3,7 +3,7 @@ interface SearchBarProps {
   onChange: (value: string) => void;
 }
 
-// input controlado: o valor vem do estado do ShowsPage e cada tecla volta para lá pelo onChange
+// o valor vem do estado do ShowsPage e cada tecla volta para lá pelo onChange
 export default function SearchBar({ value, onChange }: SearchBarProps) {
   return (
     <div className="relative w-full max-w-115">
