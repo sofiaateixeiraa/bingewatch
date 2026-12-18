@@ -1,23 +1,64 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router'
-import './index.css'
-import App from './App.tsx'
-import ShowsPage from './pages/ShowsPage.tsx'
-import DetailPage from './pages/DetailPage.tsx'
-import type { Show } from './types/show.ts'
+import { StrictMode, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import "./index.css";
+import DetailPage from "./pages/DetailPage";
+import ShowsPage from "./pages/ShowsPage";
+import Wishlist from "./pages/Wishlist";
+import type { Note } from "./types/note";
+import type { Show } from "./types/show";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+function AppRouter() {
+  const [watchlist, setWatchlist] = useState<Show[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
+
+  function handleToggle(show: Show) {
+    setWatchlist((current) =>
+      current.some((item) => item.id === show.id)
+        ? current.filter((item) => item.id !== show.id)
+        : [...current, show],
+    );
+  }
+
+  function handleAddNote(note: Note) {
+    setNotes((current) => [...current, note]);
+  }
+
+  function handleRemoveNote(noteId: number) {
+    setNotes((current) => current.filter((note) => note.id !== noteId));
+  }
+
+  return (
     <BrowserRouter>
       <Routes>
-        < Route path="/" element={<ShowsPage watchlist={[]} onToggle={function (_show: Show): void {
-          throw new Error('Function not implemented.')
-        } } />} />
-        < Route path="/shows/:id" element={<DetailPage watchlist={[]} onToggle={function (_show: Show): void {
-        } } />} />
-        < Route path="/watchlist" element={<App />} />
+        <Route
+          path="/"
+          element={<ShowsPage watchlist={watchlist} onToggle={handleToggle} />}
+        />
+        <Route
+          path="/shows/:id"
+          element={<DetailPage watchlist={watchlist} onToggle={handleToggle} />}
+        />
+        <Route
+          path="/watchlist"
+          element={
+            <Wishlist
+              watchlist={watchlist}
+              onToggle={handleToggle}
+              notes={notes}
+              onAddNote={handleAddNote}
+              onRemoveNote={handleRemoveNote}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>                                         
+    </BrowserRouter>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AppRouter />
   </StrictMode>,
-)
+);
