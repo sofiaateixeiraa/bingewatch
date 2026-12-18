@@ -34,7 +34,7 @@ export default function Wishlist({
             Séries guardadas
           </h2>
           {watchlist.length > 0 ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {watchlist.map((show) => (
                 <li key={show.id}>
                   <WatchListItem show={show} onRemove={onToggle} />
