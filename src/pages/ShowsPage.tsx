@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import ErrorMessage from "../components/ErrorMessage";
 import Loading from "../components/Loading";
 import ShowGrid from "../components/ShowGrid";
@@ -62,12 +61,6 @@ export default function ShowsPage({ watchlist, onToggle }: WatchlistProps) {
   return (
     <div className="min-h-screen bg-[#070708] font-[Archivo,system-ui,sans-serif] text-[#F4F1EA]">
       <section className="mx-auto flex max-w-310 flex-col gap-7 px-4 py-14 sm:px-6 sm:py-24">
-        <Link
-          to="/watchlist"
-          className="self-end rounded-full border border-[#3A3A3E] px-4 py-2 text-sm font-medium hover:bg-[#141416] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C7DFF]"
-        >
-          A minha lista ({watchlist.length})
-        </Link>
         <h1 className="text-center text-4xl leading-none font-medium tracking-[-0.045em] sm:text-[56px]">
           Todas as séries
         </h1>
