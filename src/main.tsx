@@ -30,7 +30,7 @@ function AppRouter() {
   }
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="min-h-screen bg-[#070708]">
         <NavBar watchlistCount={watchlist.length} />
         <Routes>
