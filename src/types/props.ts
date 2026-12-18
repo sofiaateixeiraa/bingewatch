@@ -21,4 +21,5 @@ export interface WatchlistProps {
 export interface WatchlistPageProps extends WatchlistProps {
   notes: Note[];
   onAddNote: (note: Note) => void;
+  onRemoveNote: (noteId: number) => void;
 }
